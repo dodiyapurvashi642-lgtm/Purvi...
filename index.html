@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Manav ❤️</title>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+background:#ffb6c1;
+margin-top:60px;
+overflow:hidden;
+}
+
+/* Buttons */
+button{
+padding:15px 30px;
+font-size:20px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+#yes{
+background:red;
+color:white;
+}
+
+#no{
+background:white;
+}
+
+/* Card */
+#card{
+display:none;
+background:white;
+width:350px;
+margin:20px auto;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 15px pink;
+}
+
+/* Gift Boxes */
+.giftBox{
+display:inline-block;
+font-size:50px;
+margin:15px;
+cursor:pointer;
+transition: transform 0.3s;
+}
+.giftBox:hover{
+transform: scale(1.2);
+}
+
+/* Gift Message */
+#giftMsg{
+font-size:18px;
+color:#d63384;
+margin-top:15px;
+min-height:60px;
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp{
+0%{transform: translateY(0);}
+100%{transform: translateY(-800px);}
+}
+
+/* Confetti */
+.confetti{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation: fall 4s linear infinite;
+}
+@keyframes fall{
+0%{transform: translateY(0);}
+100%{transform: translateY(800px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Manav ❤️</h1>
+<h2>Will you be my Valentine?</h2>
+
+<button id="yes" onclick="showCard()">Yes ❤️</button>
+<button id="no" onmouseover="moveNo()">No 😜</button>
+
+<div id="card">
+<h2>💖 Gifts for You</h2>
+
+<div class="giftBox" onclick="openGift(1)">🎁</div>
+<div class="giftBox" onclick="openGift(2)">🎁</div>
+<div class="giftBox" onclick="openGift(3)">🎁</div>
+
+<div id="giftMsg"></div>
+</div>
+
+<!-- Music -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" autoplay loop></audio>
+
+<script>
+
+/* Show Card */
+function showCard(){
+document.getElementById("card").style.display="block";
+createHearts();
+confettiBlast();
+playMusic();
+}
+
+/* Move No button */
+function moveNo(){
+let btn=document.getElementById("no");
+btn.style.position="absolute";
+btn.style.left=Math.random()*300+"px";
+btn.style.top=Math.random()*300+"px";
+}
+
+/* Hearts Animation */
+function createHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+},500);
+}
+
+/* Confetti Animation */
+function confettiBlast(){
+setInterval(()=>{
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.innerHTML="🎉";
+conf.style.left=Math.random()*100+"vw";
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+conf.remove();
+},4000);
+},300);
+}
+
+/* Play Music */
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* Gift Messages */
+function openGift(id){
+let giftMsg=document.getElementById("giftMsg");
+let text="";
+
+if(id==1){
+text="Tu snacks la, main love laati hu 😌🍟";
+}
+else if(id==2){
+text="Tu mera WiFi, main tera password 😏💖";
+}
+else if(id==3){
+text="Manav ❤️, tane mane khub game che, tu mara life ma ekdum special che 😌💖\nAlways saath rahjo ane forever mari sathe enjoy karjo 💕✨";
+}
+
+giftMsg.innerHTML="";
+typeWriter(giftMsg,text,0);
+}
+
+/* Typing Effect */
+function typeWriter(element,text,i){
+if(i<text.length){
+element.innerHTML+=text.charAt(i);
+i++;
+setTimeout(function(){ typeWriter(element,text,i); },40);
+}
+}
+
+</script>
+
+</body>
+</html>
